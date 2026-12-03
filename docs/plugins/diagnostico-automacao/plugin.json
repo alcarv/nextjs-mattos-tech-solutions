@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mattos-diagnostico-automacao",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Estima o esforço manual mensal de um processo e orienta a avaliação de uma automação.",
   "author": {
     "name": "Mattos Tech Solutions",
@@ -85,7 +85,7 @@
         "commerce": false
       },
       "publication": {
-        "release_notes": "Primeira versão da calculadora de esforço manual e avaliação inicial de automação."
+        "release_notes": "Declara o acesso sem autenticação do servidor MCP no pacote do ChatGPT."
       }
     }
   }

@@ -3,7 +3,14 @@
   "mcpServers": {
     "mattos-diagnostico-automacao": {
       "type": "streamable-http",
-      "url": "https://mattostechsolutions.com/mcp"
+      "url": "https://mattostechsolutions.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
     }
   }
 }

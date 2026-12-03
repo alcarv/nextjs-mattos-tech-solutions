@@ -1,5 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { getPublishedPosts } from '@/lib/blog';
+import { automationDiagnosticPath } from '@/lib/automation-diagnostic';
 import { absoluteUrl } from '@/lib/seo';
 import { decisionGuides } from '@/lib/decision-guides';
 import { serviceCatalog } from '@/lib/services';
@@ -11,6 +12,7 @@ const staticPaths = [
   '/servicos',
   '/produtos',
   '/guias',
+  automationDiagnosticPath,
   ...serviceCatalog.map(service => service.path),
   '/blog',
   '/faq',

@@ -16,7 +16,7 @@ export default function PoliticaPrivacidadePage() {
       <section className="bg-card py-16 pt-32">
         <div className="max-w-3xl mx-auto px-4">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Política de Privacidade</h1>
-          <p className="text-gray-500 mb-8">Última atualização: setembro de 2025</p>
+          <p className="text-gray-500 mb-8">Última atualização em 3 de dezembro de 2026</p>
 
           <div className="space-y-8 text-gray-700 leading-relaxed">
             <p>
@@ -34,6 +34,13 @@ export default function PoliticaPrivacidadePage() {
                 nossos canais digitais. Também podemos coletar dados automaticamente, como endereço IP,
                 informações de dispositivo/navegador e páginas visitadas, para fins de análise e melhoria do
                 site (cookies e tecnologias semelhantes).
+              </p>
+              <p>
+                A calculadora de diagnóstico de automação faz o cálculo no seu navegador. Se você usar o
+                conector MCP, o assistente envia ao servidor da Mattos Tech Solutions o volume mensal, o
+                tempo médio e as opções que você informou sobre regras e dados do processo. O servidor usa
+                esses campos para retornar o resultado e não grava os valores do cálculo em banco de dados.
+                O tratamento da conversa pelo assistente segue a política da plataforma escolhida.
               </p>
             </section>
 

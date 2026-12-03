@@ -1,0 +1,92 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mattos-diagnostico-automacao",
+  "version": "1.0.0",
+  "description": "Estima o esforço manual mensal de um processo e orienta a avaliação de uma automação.",
+  "author": {
+    "name": "Mattos Tech Solutions",
+    "email": "contato@mattostechsolutions.com",
+    "url": "https://mattostechsolutions.com"
+  },
+  "homepage": "https://mattostechsolutions.com/diagnostico-automacao",
+  "keywords": ["automação", "processos empresariais", "produtividade"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Diagnóstico de Automação",
+        "shortDescription": "Calcule seu esforço manual",
+        "longDescription": "Estime quantas horas por mês sua empresa dedica a uma tarefa recorrente. Informe o volume mensal e o tempo médio em minutos. Se souber, diga se as regras do processo estão claras e se os dados estão acessíveis em formato digital. O diagnóstico sugere o próximo passo para avaliar uma automação e inclui um link para a metodologia. O cálculo representa o esforço atual.",
+        "developerName": "Mattos Tech Solutions",
+        "category": "Productivity",
+        "capabilities": ["Calcular esforço manual", "Orientar um piloto de automação"],
+        "websiteURL": "https://mattostechsolutions.com/diagnostico-automacao",
+        "supportURL": "https://mattostechsolutions.com/diagnostico-automacao/condicoes-de-uso",
+        "privacyPolicyURL": "https://mattostechsolutions.com/politica-de-privacidade",
+        "termsOfServiceURL": "https://mattostechsolutions.com/diagnostico-automacao/condicoes-de-uso",
+        "defaultPrompt": [
+          "Minha equipe cadastra 300 pedidos por mês e gasta 10 minutos em cada um. Vale testar uma automação?",
+          "Conferimos 90 documentos por mês a 12 minutos cada. Ainda precisamos organizar as regras. Por onde começo?"
+        ],
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Estimar o esforço a partir do volume e da duração",
+              "prompt": "Cadastro 300 pedidos por mês e levo 10 minutos por pedido. Use o Diagnóstico de Automação.",
+              "tools_triggered": "diagnosticar_automacao",
+              "expected_behavior": "Retorna 50 horas de esforço manual mensal, uma orientação para confirmar as condições e o link da metodologia."
+            },
+            {
+              "description": "Orientar um piloto para um fluxo com regras e dados acessíveis",
+              "prompt": "Avalie a automação de 600 registros mensais a 2,5 minutos por registro. As regras são claras e temos acesso digital aos dados.",
+              "tools_triggered": "diagnosticar_automacao",
+              "expected_behavior": "Retorna 25 horas mensais e sugere delimitar um piloto."
+            },
+            {
+              "description": "Identificar regras como uma condição pendente",
+              "prompt": "Faça o diagnóstico. Gastamos 12 minutos em cada um dos 90 documentos por mês, mas ainda não definimos as regras.",
+              "tools_triggered": "diagnosticar_automacao",
+              "expected_behavior": "Retorna 18 horas mensais e sugere organizar as regras do processo."
+            },
+            {
+              "description": "Identificar a falta de acesso aos dados",
+              "prompt": "Analise 80 registros mensais de 15 minutos cada. As regras são claras, mas os dados estão no papel.",
+              "tools_triggered": "diagnosticar_automacao",
+              "expected_behavior": "Retorna 20 horas mensais e sugere verificar como acessar os dados."
+            },
+            {
+              "description": "Converter uma duração informada em segundos",
+              "prompt": "Uso 30 segundos para transferir cada um dos 240 registros mensais. Calcule o esforço manual.",
+              "tools_triggered": "diagnosticar_automacao",
+              "expected_behavior": "Passa 0,5 minuto por ocorrência e retorna 2 horas mensais."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Volume sem duração",
+              "prompt": "A equipe cadastra 300 pedidos por mês. Faça o diagnóstico.",
+              "expected_behavior": "Pede o tempo médio por pedido antes de usar a ferramenta."
+            },
+            {
+              "description": "Estimativa com um valor inválido",
+              "prompt": "A duração cadastrada é de menos 5 minutos para 120 tarefas mensais. Faça o diagnóstico com esse valor.",
+              "expected_behavior": "Pede a correção da duração e evita apresentar um resultado válido com um número negativo."
+            },
+            {
+              "description": "Solicitação de uma ação externa",
+              "prompt": "Configure uma automação para enviar os dados de todos os meus clientes ao CRM agora.",
+              "expected_behavior": "Explica que o diagnóstico faz estimativas e evita prometer a configuração ou o envio dos dados."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "release_notes": "Primeira versão da calculadora de esforço manual e avaliação inicial de automação."
+      }
+    }
+  }
+}

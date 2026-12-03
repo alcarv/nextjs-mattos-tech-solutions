@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { automationDiagnosticPath, automationGuidePath } from '@/lib/automation-diagnostic';
 import { decisionGuides, getDecisionGuide } from '@/lib/decision-guides';
 import { absoluteUrl, breadcrumbJsonLd, createPageMetadata, safeJsonLd, SITE_NAME, SITE_URL } from '@/lib/seo';
 import { whatsappLink } from '@/lib/contact';
@@ -30,7 +31,11 @@ export default async function GuidePage({params}: Props) {
         <article className="mts-container guide-article">
           <nav aria-label="Breadcrumb"><Link href="/">Início</Link><span aria-hidden="true">/</span><Link href="/guias">Guias</Link></nav>
           <header className="value-heading"><span className="value-eyebrow">DECISÃO DE TECNOLOGIA</span><h1>{guide.title}</h1><p>Por <Link href="/#sobre">{SITE_NAME}</Link></p></header>
-          <div className="guide-answer"><strong>Para começar</strong><p>{guide.answer}</p></div>
+          <div className="guide-answer">
+            <strong>Para começar</strong>
+            <p>{guide.answer}</p>
+            {path === automationGuidePath && <Link href={automationDiagnosticPath}>Calcular o esforço manual de um processo</Link>}
+          </div>
           <nav className="guide-index" aria-label="Neste guia"><strong>Neste guia</strong>{guide.sections.map(section => <a key={section.id} href={`#${section.id}`}>{section.title}</a>)}</nav>
           <section aria-labelledby="comparison-title"><h2 id="comparison-title">O que comparar na prática</h2><div className="guide-table" tabIndex={0} role="region" aria-label="Tabela comparativa com rolagem horizontal"><table><thead><tr>{guide.comparison.headers.map(header => <th key={header} scope="col">{header}</th>)}</tr></thead><tbody>{guide.comparison.rows.map(row => <tr key={row[0]}><th scope="row">{row[0]}</th><td>{row[1]}</td><td>{row[2]}</td></tr>)}</tbody></table></div></section>
           {guide.sections.map(section => <section key={section.id} id={section.id}><h2>{section.title}</h2>{section.paragraphs.map(p => <p key={p}>{p}</p>)}{section.checklist && <ul>{section.checklist.map(item => <li key={item}>{item}</li>)}</ul>}</section>)}

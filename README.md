@@ -26,3 +26,7 @@ npm start
 ```
 
 A timeline respeita `prefers-reduced-motion`: quando ativado, os capítulos deixam de ser fixados e passam a aparecer como uma sequência estática e legível.
+
+## Diagnóstico de automação no ChatGPT e no Claude
+
+O site oferece a calculadora em `/diagnostico-automacao` e a mesma ferramenta em `/mcp`. Consulte o [guia de testes e publicação](docs/plugins/diagnostico-automacao/README.md) para conectar o servidor e preparar a listagem.
